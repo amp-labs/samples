@@ -86,8 +86,6 @@ integrations:
               mapToName: company
             - fieldName: stagename
               mapToName: stage
-            - fieldName: stagename
-              mapToName: status
             - fieldName: closedate
               mapToName: expected_close
 
