@@ -1,0 +1,93 @@
+specVersion: 1.0.0
+integrations:
+  - name: readAndWriteDropbox
+    displayName: Dropbox Integration
+    provider: dropbox
+    read:
+      objects:
+        - objectName: file_requests
+          destination: defaultWebhook
+          schedule: "*/30 * * * *"
+          # https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/file-requests/list-v-2
+          requiredFields:
+            - fieldName: id
+            - fieldName: title
+            - fieldName: is_open
+          optionalFieldsAuto: all
+
+        - objectName: files
+          destination: defaultWebhook
+          schedule: "0 */6 * * *"
+          # https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-folder
+          requiredFields:
+            - fieldName: id
+            - fieldName: name
+            - fieldName: server_modified
+          optionalFields:
+            - fieldName: .tag
+            - fieldName: path_lower
+            - fieldName: client_modified
+            - fieldName: size
+            - fieldName: rev
+
+        - objectName: shared_links
+          destination: defaultWebhook
+          schedule: "0 */6 * * *"
+          # https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/sharing/list-shared-links
+          requiredFields:
+            - fieldName: id
+            - fieldName: url
+            - fieldName: name
+          optionalFields:
+            - fieldName: .tag
+            - fieldName: path_lower
+            - fieldName: server_modified
+            - fieldName: created_timestamp
+            - fieldName: expires
+
+        - objectName: shared_folders
+          destination: defaultWebhook
+          schedule: "0 2 * * *"
+          # https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/sharing/list-folders
+          requiredFields:
+            - fieldName: shared_folder_id
+            - fieldName: name
+          optionalFields:
+            - fieldName: path_lower
+            - fieldName: path_display
+            - fieldName: time_invited
+            - fieldName: is_team_folder
+            - fieldName: preview_url
+
+        - objectName: mountable_shared_folders
+          destination: defaultWebhook
+          schedule: "0 2 * * *"
+          # https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/sharing/list-mountable-folders
+          requiredFields:
+            - fieldName: shared_folder_id
+            - fieldName: name
+          optionalFields:
+            - fieldName: path_lower
+            - fieldName: time_invited
+            - fieldName: is_inside_team_folder
+            - fieldName: preview_url
+
+        - objectName: received_files
+          destination: defaultWebhook
+          schedule: "0 3 * * *"
+          # https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/sharing/list-received-files
+          requiredFields:
+            - fieldName: id
+            - fieldName: name
+          optionalFields:
+            - fieldName: path_lower
+            - fieldName: preview_url
+            - fieldName: time_invited
+
+    write:
+      objects:
+        - objectName: file_requests
+          inheritMapping: true
+
+    proxy:
+      enabled: true
