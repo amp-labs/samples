@@ -74,6 +74,23 @@ integrations:
             - fieldName: user_name
           optionalFieldsAuto: all
 
+        - objectName: AMPERSAND-all_meeting_instances
+          destination: zoomWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: duration
+            - fieldName: user_email
+            - fieldName: user_name
+          optionalFieldsAuto: all
+
+        - objectName: meeting_instances
+          destination: zoomWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: duration
+            - fieldName: user_email
+            - fieldName: user_name
+          optionalFieldsAuto: all
           
     write:
       objects:
