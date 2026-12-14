@@ -139,18 +139,18 @@ integrations:
             - fieldName: subject
           optionalFieldsAuto: all
 
-    # Reply sends only its own activity events, so the object uses otherEvents.
-    # Event names must match https://docs.reply.io/api-reference/webhooks/list-supported-event-types
+    # Reply sends activity events, not record changes, so each is delivered as an update of its record.
+    # updateEvent on an object subscribes to every Reply event of that object. Reply payloads do not
+    # name the changed fields, so watchFieldsAuto must be all.
     # Learn more: https://docs.withampersand.com/subscribe-actions
     subscribe:
       objects:
         - objectName: contacts
           destination: replyWebhook
-          otherEvents:
-            - contact_opted_out
-            - contact_finished
-            - contact_replied
-            - contact_called
+          inheritFieldsAndMapping: true
+          updateEvent:
+            enabled: always
+            watchFieldsAuto: all
 
     # Learn more: https://docs.withampersand.com/write-actions
     write:
