@@ -1,0 +1,77 @@
+specVersion: 1.0.0
+integrations:
+  - name: readAndWriteBambooHR
+    displayName: BambooHR read, write, and proxy (connectors test)
+    provider: bambooHR
+    read:
+      objects:
+        - objectName: employees
+          destination: bamboohrWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: employeeId
+            - fieldName: firstName
+            - fieldName: lastName
+            - fieldName: status
+          optionalFields:
+            - fieldName: jobTitle
+            - fieldName: workEmail
+
+        - objectName: time-off/requests
+          destination: bamboohrWebhook
+          schedule: "*/10 * * * *"
+          optionalFieldsAuto: all
+
+        - objectName: time-tracking/projects
+          destination: bamboohrWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: id
+            - fieldName: name
+          optionalFields:
+            - fieldName: billable
+            - fieldName: active
+
+        - objectName: applicant_tracking/jobs
+          destination: bamboohrWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: id
+            - fieldName: title
+          optionalFields:
+            - fieldName: status
+            - fieldName: locationId
+
+        - objectName: hris/org/locations
+          destination: bamboohrWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: id
+            - fieldName: label
+          optionalFields:
+            - fieldName: city
+            - fieldName: country
+
+        - objectName: holidays
+          destination: bamboohrWebhook
+          schedule: "*/10 * * * *"
+          requiredFields:
+            - fieldName: id
+            - fieldName: name
+          optionalFields:
+            - fieldName: startDate
+            - fieldName: endDate
+
+    write:
+      objects:
+        - objectName: time-tracking/projects
+          inheritMapping: true
+        - objectName: time-off/requests
+          inheritMapping: true
+        - objectName: hris/org/locations
+          inheritMapping: true
+        - objectName: employees
+          inheritMapping: true
+
+    proxy:
+      enabled: true
